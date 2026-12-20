@@ -2,8 +2,8 @@
 
 **Candidate:** Naresh R
 **Live product:** https://ajaia-docs-6a8o.onrender.com (Render free tier. The first load after idle can take about 30–50 s.)
-**Walkthrough video:** `<VIDEO_URL>` (also in `VIDEO_URL.txt`)
-**Source:** in this folder (`ajaia-docs/`)
+**Walkthrough video:** https://drive.google.com/file/d/1So2ujjHSq5kaq6_JK4wCUwhTYG_OFsWx/view?usp=sharing (also in `VIDEO_URL.txt`)
+**Source:** in this folder (`ajaia-docs/`) and on GitHub: https://github.com/Naresh31122002/ajaia (CI runs on every push)
 
 ## Test accounts (no password, click to sign in)
 
@@ -21,6 +21,7 @@
 | AI workflow note | `AI_WORKFLOW.md` |
 | This file | `SUBMISSION.md` |
 | Walkthrough video URL | `VIDEO_URL.txt` |
+| Walkthrough video file | `walk-through.mp4`, next to this project folder in the Google Drive folder |
 | Screenshots | `docs/screenshots/` (login, document lists, editor, share dialog, Markdown import, shared-with-me, view-only) |
 | Deployment config | `render.yaml` |
 | CI | `.github/workflows/ci.yml` (tests, build and browser test on every push) |
