@@ -1,7 +1,7 @@
 # Submission: Ajaia Docs
 
 **Candidate:** Naresh R
-**Live product:** `<LIVE_URL>` (Render free tier. The first load after idle can take about 30–50 s.)
+**Live product:** https://ajaia-docs-6a8o.onrender.com (Render free tier. The first load after idle can take about 30–50 s.)
 **Walkthrough video:** `<VIDEO_URL>` (also in `VIDEO_URL.txt`)
 **Source:** in this folder (`ajaia-docs/`)
 

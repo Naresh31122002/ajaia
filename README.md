@@ -2,7 +2,7 @@
 
 A lightweight collaborative document editor inspired by Google Docs. Built for the Ajaia AI-Native Full Stack Developer assignment.
 
-**Live demo:** `<LIVE_URL>`
+**Live demo:** https://ajaia-docs-6a8o.onrender.com
 **Walkthrough video:** see `VIDEO_URL.txt`
 
 ## What it does
