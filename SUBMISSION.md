@@ -23,6 +23,7 @@
 | Walkthrough video URL | `VIDEO_URL.txt` |
 | Screenshots | `docs/screenshots/` (login, document lists, editor, share dialog, Markdown import, shared-with-me, view-only) |
 | Deployment config | `render.yaml` |
+| CI | `.github/workflows/ci.yml` (tests, build and browser test on every push) |
 | Automated tests | `test/api.test.js` (14 API tests) and `test/export.test.js` (3 export tests), run with `npm test`; `e2e/smoke.py` (browser flow) |
 
 ## Status

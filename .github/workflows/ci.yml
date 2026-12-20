@@ -1,0 +1,56 @@
+# Runs on every push and pull request: install, unit + API tests, production build,
+# then the browser smoke test against the built app on a fresh database.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Unit and API tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Browser smoke test
+        env:
+          DB_PATH: ${{ runner.temp }}/ci.db
+          SHOTS_DIR: ${{ runner.temp }}/shots
+        run: |
+          mkdir -p "$SHOTS_DIR"
+          npm start &
+          npx --yes wait-on@8 -t 60000 http://localhost:3001/api/health
+          python e2e/smoke.py
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshots
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
