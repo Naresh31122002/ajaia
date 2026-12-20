@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 import { api } from '../api.js';
+import { Avatar } from './ui.jsx';
 
 export default function ShareDialog({ doc, onClose, onSharesChange }) {
   const [users, setUsers] = useState([]);
@@ -43,7 +45,12 @@ export default function ShareDialog({ doc, onClose, onSharesChange }) {
   return (
     <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal card" role="dialog" aria-modal="true" aria-labelledby="share-title">
-        <h2 id="share-title">Share “{doc.title}”</h2>
+        <div className="modal-head">
+          <h2 id="share-title">Share “{doc.title}”</h2>
+          <button className="btn ghost small icon-only" onClick={onClose} aria-label="Close" title="Close">
+            <X size={18} aria-hidden />
+          </button>
+        </div>
 
         <form className="row" onSubmit={add}>
           <input
@@ -80,17 +87,19 @@ export default function ShareDialog({ doc, onClose, onSharesChange }) {
         <h3>People with access</h3>
         <ul className="access-list">
           <li>
-            <span className="avatar">{doc.owner.name[0]}</span>
-            <span className="grow">
-              {doc.owner.name} <span className="muted small">{doc.owner.email}</span>
+            <Avatar name={doc.owner.name} />
+            <span className="grow person">
+              <span>{doc.owner.name}</span>
+              <span className="muted small">{doc.owner.email}</span>
             </span>
             <span className="badge owner">owner</span>
           </li>
           {doc.shares.map((s) => (
             <li key={s.id}>
-              <span className="avatar">{s.name[0]}</span>
-              <span className="grow">
-                {s.name} <span className="muted small">{s.email}</span>
+              <Avatar name={s.name} />
+              <span className="grow person">
+                <span>{s.name}</span>
+                <span className="muted small">{s.email}</span>
               </span>
               <select
                 value={s.role}

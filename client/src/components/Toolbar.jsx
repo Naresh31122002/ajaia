@@ -1,4 +1,7 @@
 import { useEditorState } from '@tiptap/react';
+import { Bold, Italic, List, ListOrdered, Quote, Redo2, Strikethrough, Underline, Undo2 } from 'lucide-react';
+
+const I = { size: 17, 'aria-hidden': true };
 
 function Btn({ active, disabled, onClick, label, children }) {
   return (
@@ -50,8 +53,8 @@ export default function Toolbar({ editor }) {
 
   return (
     <div className="toolbar" role="toolbar" aria-label="Formatting">
-      <Btn label="Undo (Ctrl+Z)" disabled={!s.canUndo} onClick={() => chain().undo().run()}>↶</Btn>
-      <Btn label="Redo (Ctrl+Shift+Z)" disabled={!s.canRedo} onClick={() => chain().redo().run()}>↷</Btn>
+      <Btn label="Undo (Ctrl+Z)" disabled={!s.canUndo} onClick={() => chain().undo().run()}><Undo2 {...I} /></Btn>
+      <Btn label="Redo (Ctrl+Shift+Z)" disabled={!s.canRedo} onClick={() => chain().redo().run()}><Redo2 {...I} /></Btn>
       <span className="tb-sep" />
       <select
         className="tb-select"
@@ -66,26 +69,26 @@ export default function Toolbar({ editor }) {
       </select>
       <span className="tb-sep" />
       <Btn label="Bold (Ctrl+B)" active={s.bold} onClick={() => chain().toggleBold().run()}>
-        <strong>B</strong>
+        <Bold {...I} />
       </Btn>
       <Btn label="Italic (Ctrl+I)" active={s.italic} onClick={() => chain().toggleItalic().run()}>
-        <em>I</em>
+        <Italic {...I} />
       </Btn>
       <Btn label="Underline (Ctrl+U)" active={s.underline} onClick={() => chain().toggleUnderline().run()}>
-        <u>U</u>
+        <Underline {...I} />
       </Btn>
       <Btn label="Strikethrough" active={s.strike} onClick={() => chain().toggleStrike().run()}>
-        <s>S</s>
+        <Strikethrough {...I} />
       </Btn>
       <span className="tb-sep" />
       <Btn label="Bulleted list" active={s.bullet} onClick={() => chain().toggleBulletList().run()}>
-        • List
+        <List {...I} />
       </Btn>
       <Btn label="Numbered list" active={s.ordered} onClick={() => chain().toggleOrderedList().run()}>
-        1. List
+        <ListOrdered {...I} />
       </Btn>
       <Btn label="Quote" active={s.quote} onClick={() => chain().toggleBlockquote().run()}>
-        ❝
+        <Quote {...I} />
       </Btn>
     </div>
   );

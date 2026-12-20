@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { Placeholder } from '@tiptap/extensions';
+import { AlertCircle, ArrowLeft, Check, CloudOff, Eye, Loader2, Share2 } from 'lucide-react';
 import { api } from '../api.js';
 import Header from '../components/Header.jsx';
 import Toolbar from '../components/Toolbar.jsx';
@@ -10,6 +11,13 @@ import ShareDialog from '../components/ShareDialog.jsx';
 
 const AUTOSAVE_MS = 800;
 const RETRY_MS = 4000;
+
+const STATUS_ICON = {
+  saved: <Check size={14} aria-hidden />,
+  saving: <Loader2 size={14} className="spin" aria-hidden />,
+  error: <CloudOff size={14} aria-hidden />,
+  readonly: <Eye size={14} aria-hidden />,
+};
 
 const STATUS_TEXT = {
   saved: 'All changes saved',
@@ -35,8 +43,14 @@ export default function EditorPage() {
       <>
         <Header />
         <main className="page">
-          <p className="error">{loadError}</p>
-          <Link to="/">← Back to documents</Link>
+          <p className="alert" role="alert">
+            <AlertCircle size={16} aria-hidden /> {loadError}
+          </p>
+          <p>
+            <Link to="/" className="btn">
+              <ArrowLeft size={16} aria-hidden /> Back to documents
+            </Link>
+          </p>
         </main>
       </>
     );
@@ -152,10 +166,12 @@ function DocEditor({ initial }) {
           aria-label="Document title"
         />
         <span className={`save-status ${status}`} aria-live="polite">
-          {STATUS_TEXT[status]}
+          {STATUS_ICON[status]}
+          <span className="hide-narrow">{STATUS_TEXT[status]}</span>
         </span>
         {doc.role === 'owner' ? (
           <button className="btn primary small" onClick={() => setSharing(true)}>
+            <Share2 size={15} aria-hidden />
             Share{doc.shares?.length ? ` · ${doc.shares.length}` : ''}
           </button>
         ) : (
@@ -168,7 +184,7 @@ function DocEditor({ initial }) {
       {canEdit && editor && <Toolbar editor={editor} />}
       {!canEdit && (
         <div className="banner">
-          You have view-only access. Ask {doc.owner.name} for edit access.
+          <Eye size={16} aria-hidden /> You have view-only access. Ask {doc.owner.name} for edit access.
         </div>
       )}
       {error && status !== 'error' && <div className="banner error-banner">{error}</div>}

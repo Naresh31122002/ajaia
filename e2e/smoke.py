@@ -43,7 +43,7 @@ with sync_playwright() as p:
     # Alice creates and formats a doc
     login(page, "Alice")
     page.screenshot(path=f"{SHOTS}/2-documents.png")
-    page.get_by_role("button", name="+ New document").click()
+    page.get_by_role("button", name="New document").click()
     expect(page).to_have_url(re.compile("/doc/"))
     title = page.get_by_label("Document title")
     title.fill("Launch plan"); title.press("Enter")

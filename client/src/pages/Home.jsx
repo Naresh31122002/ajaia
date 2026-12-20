@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { AlertCircle, FileText, FolderOpen, Info, Plus, Trash2, Upload, Users } from 'lucide-react';
 import { api } from '../api.js';
 import Header from '../components/Header.jsx';
+import { fullDate, timeAgo } from '../components/ui.jsx';
 
 const ACCEPT = '.txt,.md,.markdown,.docx';
-
-function formatDate(iso) {
-  return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-}
 
 export default function Home() {
   const navigate = useNavigate();
@@ -68,20 +66,34 @@ export default function Home() {
     <>
       <Header />
       <main className="page">
-        <section className="actions">
-          <button className="btn primary" onClick={createDoc} disabled={busy}>
-            + New document
-          </button>
-          <button className="btn" onClick={() => fileInput.current.click()} disabled={busy}>
-            ⬆ Upload file
-          </button>
-          <input ref={fileInput} type="file" accept={ACCEPT} hidden onChange={onFile} />
-          <span className="muted small">
-            Upload creates a new editable document. Supported: <strong>.txt, .md, .docx</strong> (max 5 MB).
+        <div className="page-head">
+          <div>
+            <h1>Documents</h1>
+            <p className="muted">Create, import and share documents with your team.</p>
+          </div>
+          <div className="actions">
+            <button className="btn" onClick={() => fileInput.current.click()} disabled={busy}>
+              <Upload size={16} aria-hidden /> Upload file
+            </button>
+            <button className="btn primary" onClick={createDoc} disabled={busy}>
+              <Plus size={16} aria-hidden /> New document
+            </button>
+            <input ref={fileInput} type="file" accept={ACCEPT} hidden onChange={onFile} />
+          </div>
+        </div>
+        <p className="hint muted small">
+          <Info size={14} aria-hidden />
+          <span>
+            Upload turns a <strong>.txt</strong>, <strong>.md</strong> or <strong>.docx</strong> file (max 5 MB) into
+            a new editable document.
           </span>
-        </section>
+        </p>
 
-        {error && <p className="error" role="alert">{error}</p>}
+        {error && (
+          <p className="alert" role="alert">
+            <AlertCircle size={16} aria-hidden /> {error}
+          </p>
+        )}
         {!docs && !error && <p className="muted">Loading documents…</p>}
 
         {docs && (
@@ -112,28 +124,34 @@ function DocSection({ title, docs, empty, shared, onDelete }) {
         {title} <span className="count">{docs.length}</span>
       </h2>
       {docs.length === 0 ? (
-        <p className="muted">{empty}</p>
+        <div className="empty">
+          {shared ? <Users size={22} aria-hidden /> : <FolderOpen size={22} aria-hidden />}
+          <p>{empty}</p>
+        </div>
       ) : (
         <ul className="doc-list">
           {docs.map((d) => (
             <li key={d.id} className="doc-item">
               <Link to={`/doc/${d.id}`} className="doc-link">
                 <span className="doc-icon" aria-hidden>
-                  ▤
+                  <FileText size={18} />
                 </span>
-                <span className="doc-title">{d.title}</span>
+                <span className="doc-meta">
+                  <span className="doc-title">{d.title}</span>
+                  <span className="doc-sub" title={fullDate(d.updated_at)}>
+                    {shared ? `Owned by ${d.owner_name} · ` : ''}Edited {timeAgo(d.updated_at)}
+                  </span>
+                </span>
               </Link>
-              {shared ? (
-                <span className="small muted">
-                  Owner: {d.owner_name} · <span className={`badge ${d.role}`}>{d.role}</span>
-                </span>
-              ) : (
-                <span className="badge owner">owner</span>
-              )}
-              <span className="small muted hide-narrow">Edited {formatDate(d.updated_at)}</span>
+              <span className={`badge ${shared ? d.role : 'owner'}`}>{shared ? d.role : 'owner'}</span>
               {onDelete && (
-                <button className="btn ghost small danger" onClick={() => onDelete(d)} aria-label={`Delete ${d.title}`}>
-                  Delete
+                <button
+                  className="btn ghost small danger icon-only"
+                  onClick={() => onDelete(d)}
+                  aria-label={`Delete ${d.title}`}
+                  title="Delete"
+                >
+                  <Trash2 size={16} aria-hidden />
                 </button>
               )}
             </li>
