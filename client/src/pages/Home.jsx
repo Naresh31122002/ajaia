@@ -1,6 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AlertCircle, Files, FileText, FolderOpen, Info, Keyboard, Plus, Search, Trash2, Upload, Users } from 'lucide-react';
+import { AlertCircle, Files, FileText, FolderOpen, Info, Plus, Search, Trash2, Upload, Users } from 'lucide-react';
 import { api } from '../api.js';
 import Header from '../components/Header.jsx';
 import { fullDate, timeAgo } from '../components/ui.jsx';
@@ -96,27 +96,6 @@ export default function Home() {
               </button>
             ))}
           </nav>
-          <div className="side-card">
-            <h3>
-              <Keyboard size={15} aria-hidden /> Shortcuts
-            </h3>
-            <dl>
-              {[
-                ['Bold', 'Ctrl+B'],
-                ['Italic', 'Ctrl+I'],
-                ['Underline', 'Ctrl+U'],
-                ['Save now', 'Ctrl+S'],
-                ['Undo', 'Ctrl+Z'],
-              ].map(([what, keys]) => (
-                <Fragment key={what}>
-                  <dt>{what}</dt>
-                  <dd>
-                    <kbd>{keys}</kbd>
-                  </dd>
-                </Fragment>
-              ))}
-            </dl>
-          </div>
           <div className="side-card">
             <h3>
               <Info size={15} aria-hidden /> Import

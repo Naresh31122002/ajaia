@@ -137,7 +137,7 @@ function DocEditor({ initial }) {
   // Ctrl/Cmd+S saves right away (and finishes a title edit) instead of opening the browser's "Save page".
   useEffect(() => {
     const onKey = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 's') {
         e.preventDefault();
         if (document.activeElement?.classList.contains('title-input')) document.activeElement.blur();
         if (canEdit) flush();

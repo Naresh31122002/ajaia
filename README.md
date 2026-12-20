@@ -8,7 +8,7 @@ A lightweight collaborative document editor inspired by Google Docs. Built for t
 ## What it does
 
 - **Documents:** create, rename, edit in the browser and reopen. Edits autosave about 1 second after you stop typing, with a visible save status; **Ctrl/Cmd+S** saves immediately. A back button returns to the document list.
-- **Home:** a sidebar to switch between all, owned and shared documents (with counts), search by title, and keyboard-shortcut and import tips.
+- **Home:** a sidebar to switch between all, owned and shared documents (with counts), search by title, and import tips. A keyboard icon in the header (or Ctrl+/) opens a shortcuts popup.
 - **Export:** any document can be exported to **PDF** (browser print dialog, app chrome hidden), **Markdown** or a standalone **HTML** file from the editor's Export menu.
 - **Rich text:** bold, italic, underline, strikethrough, headings 1–3, bulleted and numbered lists, quotes, undo/redo. Keyboard shortcuts work (Ctrl/Cmd + B, I, U, Z).
 - **File upload:** upload a **.txt, .md or .docx** file (max 5 MB) and it becomes a new editable document. Formatting from Markdown and Word (headings, bold, italic, lists) is kept. Other file types are rejected with a clear message.
