@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-shm
+*.db-wal
+.env
+__pycache__/
+.claude/
+*.zip
+NEXT_STEPS_FOR_NARESH.md

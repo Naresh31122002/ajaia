@@ -1,0 +1,42 @@
+# AI workflow note
+
+## Tools used
+
+- **Claude (Anthropic), in the Claude app, working as a coding agent** with a sandboxed shell. I gave it the assignment brief and it scaffolded the project, wrote most of the backend, frontend, tests and these docs, then ran the tests and a headless-browser check of the app.
+- **Playwright** (driven by Claude) to click through the real UI and take the screenshots in `docs/screenshots/`.
+
+To be direct about it: most of the code, and the scope decisions in ARCHITECTURE.md, were generated with AI from the assignment brief. My part was reviewing and verifying the result (see "My own review" below).
+
+## Where AI materially sped things up
+
+- **Scaffolding and wiring:** the Express API, SQLite schema, React routes and the Vite proxy/build setup took minutes instead of an hour or more.
+- **Editor integration:** TipTap v3's API (`useEditorState`, StarterKit now bundling Underline and Link) changed from earlier versions, and the AI handled those details fast.
+- **Importers:** converting Markdown and .docx to HTML (`marked`, `mammoth`) plus sanitization, including generating a real .docx in a test instead of committing a binary fixture.
+- **Test coverage:** writing the permission and validation test matrix (viewer vs editor vs stranger, bad share inputs, unsupported uploads) is tedious by hand and quick with AI.
+
+## AI output that was changed or rejected
+
+These came up during the build and were fixed before submitting:
+
+- **Hosting choice rejected:** the obvious "Next.js on Vercel" route doesn't work with SQLite, because serverless functions have no persistent disk. The app runs as a single Node service on Render instead, and the README states the free-tier disk limitation rather than hiding it.
+- **Native dependency swapped out:** the first version used `better-sqlite3`. A clean `npm ci` on a machine that couldn't download its prebuilt binary fell back to compiling and failed. It was replaced with Node's built-in `node:sqlite`, so installing needs no compiler on any OS, and the full test suite and browser run were repeated on a fresh install.
+- **Unnecessary API calls:** the first Share dialog fetched the user list inside an effect that depended on the `onClose` callback. The parent re-renders on every autosave status change, so the dialog re-fetched users while open. Split into two effects.
+- **Broken placeholder:** the CSS referenced the editor's empty-placeholder class, but the Placeholder extension wasn't installed, so it never showed. Added the extension.
+- **Windows compatibility:** generated npm scripts used `NODE_ENV=production node …` and `cmd1 & cmd2`, which fail on Windows. Replaced them with plain `node` and `concurrently`.
+- **Autosave retry scope:** retries are limited to network and 5xx errors. Retrying a 403 (access revoked) or 413 (doc too large) would loop forever.
+- **Fake confidence in docs:** the first README draft claimed 15 tests when there were 14. Corrected after checking the real test output.
+
+## How correctness, UX and reliability were verified
+
+- **Automated API tests** (`npm test`, 14 tests) against the real Express app and an in-memory SQLite DB, focused on the riskiest logic: access control, sanitization, validation and imports.
+- **End-to-end browser run** (`e2e/smoke.py`): signs in as Alice, creates and renames a doc, applies every formatting option, **reloads and checks each format survived**, shares with Carol as viewer, triggers a bad-email error, uploads a `.md` file and an unsupported `.pdf`, then signs in as Carol (sees the doc under *Shared with me*, editor is read-only, no toolbar) and as Bob (edits the shared doc, which persists, and gets "not found" on Alice's private doc). It also fails on any unexpected browser console error.
+- **Visual review** of the screenshots for layout, states and error messages.
+- **Server-side enforcement first:** UI checks are only a convenience. Every permission is checked in the API and tested there.
+
+## My own review
+
+<!-- TODO (Naresh): replace with what you actually did, in your own words. For example:
+- which files you read line by line, and anything you didn't understand and asked about
+- what you tested by hand on the live deploy (browser, steps, anything that broke)
+- any change you made or asked for after reviewing
+Delete this comment before submitting. -->
