@@ -80,6 +80,19 @@ with sync_playwright() as p:
     expect(page.get_by_label("Document title")).to_have_value("Launch plan")
     print("persistence OK")
 
+    # Ctrl+S saves immediately; Export > Markdown downloads the document
+    ed.click(); page.keyboard.press("Control+End"); page.keyboard.type(" Saved by shortcut")
+    page.keyboard.press("Control+s")
+    expect(page.get_by_text("All changes saved")).to_be_visible(timeout=3000)
+    page.get_by_role("button", name="Export").click()
+    with page.expect_download() as dl:
+        page.get_by_role("menuitem", name=re.compile("Markdown")).click()
+    md_path = dl.value.path()
+    assert dl.value.suggested_filename == "Launch plan.md", dl.value.suggested_filename
+    md = open(md_path, encoding="utf-8").read()
+    assert md.startswith("# Launch plan") and "**bold**" in md and "Saved by shortcut" in md, md
+    print("export OK")
+
     # Share with Carol as viewer
     page.get_by_role("button", name=re.compile("^Share")).click()
     page.get_by_label("Email to share with").fill("carol@ajaia.test")
@@ -94,6 +107,9 @@ with sync_playwright() as p:
     page.screenshot(path=f"{SHOTS}/4-share-dialog.png")
     page.get_by_role("button", name="Done").click()
     doc_url = page.url
+    page.get_by_role("link", name="Back to documents").click()
+    expect(page.get_by_text("My documents")).to_be_visible()
+    page.goto(doc_url)
 
     # Upload a markdown file
     page.get_by_role("link", name="Ajaia Docs").click()

@@ -7,7 +7,8 @@ A lightweight collaborative document editor inspired by Google Docs. Built for t
 
 ## What it does
 
-- **Documents:** create, rename, edit in the browser and reopen. Edits autosave about 1 second after you stop typing, with a visible save status.
+- **Documents:** create, rename, edit in the browser and reopen. Edits autosave about 1 second after you stop typing, with a visible save status; **Ctrl/Cmd+S** saves immediately. A back button returns to the document list.
+- **Export:** any document can be exported to **PDF** (browser print dialog, app chrome hidden), **Markdown** or a standalone **HTML** file from the editor's Export menu.
 - **Rich text:** bold, italic, underline, strikethrough, headings 1–3, bulleted and numbered lists, quotes, undo/redo. Keyboard shortcuts work (Ctrl/Cmd + B, I, U, Z).
 - **File upload:** upload a **.txt, .md or .docx** file (max 5 MB) and it becomes a new editable document. Formatting from Markdown and Word (headings, bold, italic, lists) is kept. Other file types are rejected with a clear message.
 - **Sharing:** every document has one owner. The owner can share it by email as **Can edit** or **Can view**, change access, or remove it. The home page separates **My documents** from **Shared with me**, and shows the owner and your role.
@@ -62,7 +63,7 @@ The SQLite database is created at `data/app.db` and seeded on first start. Delet
 npm test
 ```
 
-14 API tests (Vitest + Supertest, in-memory SQLite) cover: auth and forged cookies; create, rename, edit and reopen with formatting preserved; HTML sanitization; title validation; sharing, owned vs shared lists, viewer vs editor permissions, revoking access, bad share requests; and importing `.md`, `.txt` and `.docx` plus rejecting unsupported files.
+17 tests (`npm test`): 3 unit tests for export (Markdown conversion, HTML escaping, safe file names) and 14 API tests (Vitest + Supertest, in-memory SQLite) that cover: auth and forged cookies; create, rename, edit and reopen with formatting preserved; HTML sanitization; title validation; sharing, owned vs shared lists, viewer vs editor permissions, revoking access, bad share requests; and importing `.md`, `.txt` and `.docx` plus rejecting unsupported files.
 
 There is also a browser smoke test of the whole user flow (`e2e/smoke.py`, Playwright for Python). It also produced the screenshots in `docs/screenshots/`. How to run it is at the top of that file.
 

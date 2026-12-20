@@ -8,6 +8,7 @@ import { api } from '../api.js';
 import Header from '../components/Header.jsx';
 import Toolbar from '../components/Toolbar.jsx';
 import ShareDialog from '../components/ShareDialog.jsx';
+import ExportMenu from '../components/ExportMenu.jsx';
 
 const AUTOSAVE_MS = 800;
 const RETRY_MS = 4000;
@@ -133,6 +134,19 @@ function DocEditor({ initial }) {
     };
   }, [flush]);
 
+  // Ctrl/Cmd+S saves right away (and finishes a title edit) instead of opening the browser's "Save page".
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        if (document.activeElement?.classList.contains('title-input')) document.activeElement.blur();
+        if (canEdit) flush();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [flush, canEdit]);
+
   async function commitTitle() {
     const t = title.trim();
     if (t === doc.title) return setTitle(t);
@@ -155,6 +169,9 @@ function DocEditor({ initial }) {
   return (
     <>
       <Header>
+        <Link to="/" className="btn ghost small icon-only" aria-label="Back to documents" title="Back to documents">
+          <ArrowLeft size={18} aria-hidden />
+        </Link>
         <input
           className="title-input"
           value={title}
@@ -169,6 +186,7 @@ function DocEditor({ initial }) {
           {STATUS_ICON[status]}
           <span className="hide-narrow">{STATUS_TEXT[status]}</span>
         </span>
+        <ExportMenu title={doc.title} getHtml={() => editor?.getHTML() ?? initial.content} />
         {doc.role === 'owner' ? (
           <button className="btn primary small" onClick={() => setSharing(true)}>
             <Share2 size={15} aria-hidden />

@@ -244,6 +244,31 @@ input:focus-visible, select:focus-visible { outline: none; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
 
+/* ---------- Dropdown menu ---------- */
+.menu-wrap { position: relative; }
+.menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 220px;
+  display: grid; padding: 6px; background: white; border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg); animation: pop 0.12s ease-out;
+}
+.menu button {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  font: inherit; font-size: 0.9rem; padding: 8px 10px; border: none; border-radius: var(--radius-sm);
+  background: transparent; color: var(--text-2); cursor: pointer;
+}
+.menu button:hover, .menu button:focus-visible { background: var(--surface-2); outline: none; }
+
+/* ---------- Print / PDF export: just the document ---------- */
+@media print {
+  @page { margin: 18mm; }
+  body, :root { background: white; }
+  .topbar, .toolbar, .banner, .modal-backdrop { display: none !important; }
+  .paper-wrap { padding: 0; }
+  .paper { max-width: none; min-height: 0; padding: 0; border: none; box-shadow: none; }
+  .doc-body { min-height: 0; }
+  .doc-body p.is-editor-empty:first-child::before { content: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

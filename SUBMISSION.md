@@ -23,19 +23,19 @@
 | Walkthrough video URL | `VIDEO_URL.txt` |
 | Screenshots | `docs/screenshots/` (login, document lists, editor, share dialog, Markdown import, shared-with-me, view-only) |
 | Deployment config | `render.yaml` |
-| Automated tests | `test/api.test.js` (14 API tests, `npm test`), `e2e/smoke.py` (browser flow) |
+| Automated tests | `test/api.test.js` (14 API tests) and `test/export.test.js` (3 export tests), run with `npm test`; `e2e/smoke.py` (browser flow) |
 
 ## Status
 
 **Working end to end**
 
-- Create, rename, edit, autosave and reopen documents. Bold, italic, underline, strikethrough, headings 1–3, bulleted and numbered lists, quotes, undo/redo.
+- Create, rename, edit, autosave and reopen documents. Bold, italic, underline, strikethrough, headings 1–3, bulleted and numbered lists, quotes, undo/redo. Ctrl/Cmd+S saves immediately; back button to the document list.
 - Upload `.txt` / `.md` / `.docx` (max 5 MB) to create a new editable document with formatting kept. Unsupported types show a clear error.
 - Sharing by email with **Can edit / Can view**, changing or removing access, and separate **My documents** and **Shared with me** lists with owner and role badges.
 - Permissions enforced by the API: viewers can't edit (403), people without access get 404, only owners can share or delete.
 - Persistence in SQLite. Formatting survives a refresh.
 - Validation and error handling: titles, document size, upload type and size, share targets, network or save failures (with retry).
-- Stretch: role-based sharing (viewer vs editor).
+- Stretch: role-based sharing (viewer vs editor) and **export to PDF, Markdown and HTML**.
 
 **Incomplete or limited**
 
@@ -43,4 +43,4 @@
 - Concurrent edits are last-write-wins. There's no real-time collaboration.
 - Auth is mocked (pick a demo user). You can only share with existing users.
 
-**Next 2–4 hours:** a Postgres `DATABASE_URL` option for durable hosted data, a 409 conflict check on save, version history, and export to Markdown/PDF. Details are in `ARCHITECTURE.md`.
+**Next 2–4 hours:** a Postgres `DATABASE_URL` option for durable hosted data, a 409 conflict check on save, and version history. Details are in `ARCHITECTURE.md`.

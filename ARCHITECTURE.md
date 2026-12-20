@@ -36,7 +36,7 @@ The prompt asks for depth in a few areas rather than shallow coverage everywhere
 ## Intentionally deprioritized
 
 - Real-time collaboration and presence (largest scope, and the riskiest to build in a timebox)
-- Comments, suggestion mode, version history, export
+- Comments, suggestion mode, version history (export to PDF/Markdown/HTML was added at the end as a small stretch item, done client-side so it needed no API changes)
 - Real authentication (passwords, OAuth), invites to people without accounts
 - Images, tables, links UI, fonts and colors in the editor
 - Pagination and search on the document list
@@ -46,4 +46,4 @@ The prompt asks for depth in a few areas rather than shallow coverage everywhere
 1. **Durable hosted storage:** a `DATABASE_URL` option for free Postgres (Neon or Supabase), so the live demo keeps data across restarts.
 2. **Edit-conflict protection:** send `updatedAt` with each save and return 409 if someone else saved in between, then show a "this doc changed, reload?" prompt. This is a small step toward real collaboration.
 3. **Version history:** save snapshots on each save (throttled) and add a restore option.
-4. **Export to Markdown/PDF**, and frontend component tests for the toolbar and autosave states.
+4. **Server-side PDF generation** (today PDF goes through the browser's print dialog), and frontend component tests for the toolbar and autosave states.
