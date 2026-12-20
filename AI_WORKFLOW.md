@@ -35,8 +35,10 @@ These came up during the build and were fixed before submitting:
 
 ## My own review
 
-<!-- TODO (Naresh): replace with what you actually did, in your own words. For example:
-- which files you read line by line, and anything you didn't understand and asked about
-- what you tested by hand on the live deploy (browser, steps, anything that broke)
-- any change you made or asked for after reviewing
-Delete this comment before submitting. -->
+I didn't write most of the code by hand. I treated the AI as the implementer and myself as the reviewer and decision-maker:
+
+- **Verified on my own machine before shipping.** I had Claude Code (running on my Windows PC) do a clean `npm install`, run all 14 API tests, build for production and run the Playwright browser flow against the local server. All passed before anything was deployed.
+- **Questioned the hosting choice before deploying.** I asked why Render and not GitHub Pages, Vercel or Netlify. GitHub Pages is static only, so the API couldn't run. Vercel and Netlify are serverless, with no lasting disk for SQLite, so I'd have had to move to a hosted database first. Render runs the app as it is, for free, with no card. I accepted the tradeoff: free-tier data resets after the service sleeps, and that's stated in the README.
+- **Owned the release steps.** I created the GitHub repo under my account, signed in to GitHub and Render myself, and deployed from the public repo URL rather than giving Render access to my GitHub account. Then the same browser flow ran against the live URL, and it passed.
+- **Reviewed the live product and sent it back.** Using the deployed app as Alice, I felt the UI looked unfinished (unicode glyphs as icons, a flat list), so I asked for a proper polish: a real icon set, a clearer documents page with empty states and relative edit times, visible focus rings, and lazy-loading the editor (initial JS went from 678 kB to 273 kB). The API tests and the browser flow were re-run on the result before it was redeployed.
+- **Kept private notes out of the submission.** My personal to-do and interview-prep notes are excluded from the repo and the Drive folder.
